@@ -1,81 +1,67 @@
 # StockGuard
 
-A practical inventory and warehouse management platform built around reliable stock operations.
+A modular-monolith inventory and warehouse operations platform built with FastAPI, PostgreSQL and React.
 
-StockGuard is being developed as a **modular monolith**. The first release focuses on correct inventory workflows, clear domain boundaries, and a clean, usable interface—not unnecessary infrastructure.
+StockGuard focuses on reliable stock workflows: quantities are tracked per product and warehouse, reserved stock is separated from on-hand stock, and every committed stock change is recorded in an auditable movement ledger.
 
-## Product scope
+## Current capabilities
 
-- Product catalogue with unique SKUs, categories, and stock thresholds
-- Multiple warehouses and warehouse-level inventory
-- Stock receipts, issues, adjustments, and movement history
-- Supplier and purchase-order workflows, including partial receiving
-- Inter-warehouse stock transfers
-- Role-based access for business and warehouse teams
-- Operational alerts and inventory reporting
+- JWT authentication and role-based access for business admins, inventory managers, warehouse managers and warehouse staff.
+- Product catalogue with unique SKUs, categories, search and stock thresholds.
+- Warehouse directory and status management.
+- Inventory balances with on-hand, reserved and available quantities.
+- Stock adjustments, issues, reservations and releases.
+- Supplier directory and purchase orders with draft, submit, partial receipt, full receipt and cancellation workflows.
+- Inter-warehouse transfers with request, approval, dispatch, receipt and cancellation workflows.
+- Operational analytics for low-stock balances, pending purchase orders and transfers in transit.
+- React workspace with live data views and forms for the core catalogue and stock workflows.
 
 ## Architecture
 
-The backend is one FastAPI application, organized by business domain. Routes handle HTTP concerns, services enforce business rules, and database access is kept separate from those rules.
+The backend is one FastAPI application organized by business domain. Routers handle HTTP concerns, services enforce business rules, SQLAlchemy handles persistence and Alembic manages schema changes.
 
-The frontend is a React application with reusable page layouts, forms, tables, and feedback states.
+Project structure:
 
-```text
-Stock_Guard/
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── db/
-│   │   └── modules/
-│   └── tests/
-├── frontend/
-└── docs/
-```
+    Stock_Guard/
+    ├── backend/
+    │   ├── app/
+    │   │   ├── api/
+    │   │   ├── core/
+    │   │   ├── db/
+    │   │   └── modules/
+    │   ├── alembic/
+    │   ├── scripts/
+    │   └── tests/
+    ├── frontend/
+    └── docs/
 
-This is the intended structure; modules will be introduced as their features are implemented.
-
-## Planned stack
+## Stack
 
 | Layer | Technology |
 |---|---|
 | API | Python, FastAPI, Pydantic |
-| Data access | SQLAlchemy, Alembic |
+| Persistence | SQLAlchemy 2, Alembic |
 | Database | PostgreSQL |
 | Testing | Pytest |
-| Web app | React, Vite, JavaScript |
+| Frontend | React, Vite, JavaScript |
 | Forms and HTTP | Formik, Yup, Axios |
 | UI | Plain CSS, Lucide React |
+| CI | GitHub Actions |
 
-## Engineering principles
+## Important invariants
 
-1. Every stock-changing operation must be traceable through a stock movement.
-2. Available stock is calculated as on-hand stock minus reserved stock.
-3. Inventory must never become negative through a valid API operation.
-4. Multi-step workflows such as purchase-order receiving and transfers must be transactional.
-5. Authorization is enforced at the API boundary and within relevant business operations.
-6. Important edge cases are covered by automated tests.
-7. UI actions must be functional and backed by real application behavior.
+1. Available quantity = on-hand quantity - reserved quantity.
+2. Stock cannot be reduced below the reserved amount.
+3. Every successful stock mutation writes a stock movement in the same transaction.
+4. Purchase-order receiving cannot exceed the ordered quantity.
+5. Transfer dispatch verifies source availability and records stock leaving the source warehouse.
+6. Transfer receiving adds the same quantity at the destination warehouse.
+7. Multi-step operations use database transactions and row-level locking to protect concurrent updates.
 
-## Development approach
+## Local setup
 
-Work is delivered in small, verifiable increments:
-
-1. Backend foundation and configuration
-2. Database setup and health endpoint
-3. Authentication and authorization
-4. Product and warehouse catalogue
-5. Inventory and stock movement workflows
-6. Suppliers and purchase orders
-7. Transfers, alerts, and analytics
-8. React interface, integration, testing, and deployment
-
-## Local development
-
-Setup instructions will be added with the first runnable backend and frontend milestones. Do not commit credentials or production environment files. Use local environment variables and an untracked `.env` file.
+See the backend and frontend README files for setup instructions. Do not commit environment files or production credentials.
 
 ## Project status
 
-**Status:** Initial repository setup.
-
-Features are not considered complete until implemented, tested, and documented.
+Core backend modules, database migrations, a connected React workspace and CI checks are in place. Continue validating workflows and expanding automated coverage before treating the application as production-ready.

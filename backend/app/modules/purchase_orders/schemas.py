@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 class PurchaseOrderItemCreate(BaseModel):
     product_id: int = Field(gt=0)
@@ -34,6 +34,7 @@ class ReceivePurchaseOrderRequest(BaseModel):
         return self
 
 class PurchaseOrderItemResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: int
     product_id: int
     ordered_quantity: Decimal
@@ -41,6 +42,7 @@ class PurchaseOrderItemResponse(BaseModel):
     unit_cost: Decimal
 
 class PurchaseOrderResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: int
     order_number: str
     supplier_id: int
