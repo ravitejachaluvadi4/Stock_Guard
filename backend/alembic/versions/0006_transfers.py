@@ -2,14 +2,11 @@
 
 Revision ID: 0006_transfers
 Revises: 0005_purchase_orders
-Create Date: 2026-12-19
 """
 
 from typing import Sequence, Union
-
 from alembic import op
 import sqlalchemy as sa
-
 
 revision: str = "0006_transfers"
 down_revision: Union[str, None] = "0005_purchase_orders"
@@ -21,11 +18,11 @@ def upgrade() -> None:
     op.create_table(
         "stock_transfers",
         sa.Column("id", sa.Integer(), nullable=False),
-        sa.Column("transfer_number", sa.String(length=40), nullable=False),
+        sa.Column("transfer_number", sa.String(40), nullable=False),
         sa.Column("source_warehouse_id", sa.Integer(), nullable=False),
         sa.Column("destination_warehouse_id", sa.Integer(), nullable=False),
-        sa.Column("status", sa.String(length=24), nullable=False),
-        sa.Column("notes", sa.String(length=255), nullable=True),
+        sa.Column("status", sa.String(24), nullable=False),
+        sa.Column("notes", sa.String(255), nullable=True),
         sa.Column("requested_by", sa.Integer(), nullable=False),
         sa.Column("approved_by", sa.Integer(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
@@ -40,7 +37,6 @@ def upgrade() -> None:
     op.create_index(op.f("ix_stock_transfers_transfer_number"), "stock_transfers", ["transfer_number"], unique=True)
     op.create_index(op.f("ix_stock_transfers_source_warehouse_id"), "stock_transfers", ["source_warehouse_id"])
     op.create_index(op.f("ix_stock_transfers_destination_warehouse_id"), "stock_transfers", ["destination_warehouse_id"])
-
     op.create_table(
         "stock_transfer_items",
         sa.Column("id", sa.Integer(), nullable=False),
