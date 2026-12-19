@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from app.api.router import api_router
 from app.core.config import settings
 
 
@@ -10,8 +11,4 @@ app = FastAPI(
     debug=settings.debug,
 )
 
-
-@app.get("/health", tags=["System"])
-def health_check() -> dict[str, str]:
-    """Report whether the API process is responding."""
-    return {"status": "ok", "application": settings.app_name}
+app.include_router(api_router)
