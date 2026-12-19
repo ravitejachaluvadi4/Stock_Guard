@@ -1,17 +1,11 @@
 # StockGuard backend
 
-## Requirements
+Requires Python 3.11+ and PostgreSQL 15+.
 
-- Python 3.11 or newer
-- PostgreSQL 15 or newer
-
-## Setup
-
-Run these commands from the `backend` directory.
-
-### Windows PowerShell
+## Setup (Windows PowerShell)
 
 ```powershell
+cd backend
 py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -19,59 +13,22 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Create a PostgreSQL database named `stockguard`, or update `DATABASE_URL` in `.env` to match your local database credentials.
+Create a PostgreSQL database named `stockguard`. Set `DATABASE_URL` and a strong `JWT_SECRET_KEY` in `.env`.
 
-### Run the API
-
-```powershell
-uvicorn app.main:app --reload
-```
-
-- Health endpoint: http://127.0.0.1:8000/health
-- Interactive API docs: http://127.0.0.1:8000/docs
-
-### Create the first administrator
-
-After applying database migrations, run:
-
-```powershell
-python -m scripts.create_admin
-```
-
-The command prompts for the administrator's name, email, and password. It stores only a password hash.
-
-### Authentication endpoints
-
-- `POST /api/v1/auth/login` — exchange email and password for an access token.
-- `GET /api/v1/auth/me` — return the authenticated user's profile.
-
-Send the token on protected requests using the `Authorization: Bearer <token>` header.
-
-### Run tests
-
-```powershell
-pytest -q
-```
-
-### Database migrations
-
-From the `backend` directory, after PostgreSQL is running and `.env` contains a valid `DATABASE_URL`:
+## Run and migrate
 
 ```powershell
 alembic upgrade head
+python -m scripts.create_admin
+uvicorn app.main:app --reload
 ```
 
-When ORM models are added, generate a migration with:
+- Health: http://127.0.0.1:8000/health
+- API documentation: http://127.0.0.1:8000/docs
+- Tests: `pytest -q`
 
-```powershell
-alembic revision --autogenerate -m "describe the schema change"
-```
+## Implemented areas
 
-Review every generated migration before applying it. Autogeneration is a starting point, not a substitute for checking constraints, indexes, and data migration behavior.
+Authentication and roles; product and category catalogue; warehouses; stock balances, adjustments, issues, reservations, releases and movement history; suppliers; purchase orders with partial/full receiving; and stock transfers with approval, dispatch and receiving.
 
-## Notes
-
-- Keep real credentials in the untracked `.env` file.
-- Commit changes to `.env.example`, never to `.env`.
-- The health endpoint currently checks that the API process responds. It does not yet verify database connectivity.
-- Database schema creation and changes will be handled with Alembic migrations, not `create_all()` at application startup.
+Stock-changing workflows use database transactions and row-level locking. Every successful stock mutation writes a corresponding movement record in the same transaction.
