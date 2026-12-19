@@ -1,7 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.modules.inventory.models import MovementType
 
@@ -43,6 +43,7 @@ class InventoryListResponse(BaseModel):
 
 
 class StockMovementResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: int
     inventory_id: int
     movement_type: MovementType
