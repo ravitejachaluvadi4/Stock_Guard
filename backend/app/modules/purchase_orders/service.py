@@ -32,13 +32,9 @@ def create_purchase_order(
         raise PurchaseOrderNotFoundError("Warehouse not found or inactive.")
 
     product_ids = [item.product_id for item in payload.items]
-    products = list(
-        db.scalars(
-            select(Product).where(
-                Product.id.in_(product_ids), Product.is_active.is_(True)
-            )
-        )
-    )
+    products = list(db.scalars(select(Product).where(
+        Product.id.in_(product_ids), Product.is_active.is_(True)
+    )))
     if len(products) != len(product_ids):
         raise PurchaseOrderNotFoundError("One or more products do not exist or are inactive.")
 
@@ -52,20 +48,16 @@ def create_purchase_order(
         status="draft",
     )
     db.add(order)
-    db.flush()
-
-    for item in payload.items:
-        db.add(
-            PurchaseOrderItem(
+    try:
+        db.flush()
+        for item in payload.items:
+            db.add(PurchaseOrderItem(
                 purchase_order_id=order.id,
                 product_id=item.product_id,
                 ordered_quantity=item.ordered_quantity,
                 unit_cost=item.unit_cost,
                 received_quantity=Decimal("0"),
-            )
-        )
-
-    try:
+            ))
         db.commit()
     except IntegrityError as exc:
         db.rollback()

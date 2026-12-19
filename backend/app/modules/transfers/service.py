@@ -26,7 +26,9 @@ def create_transfer(db: Session, payload: TransferCreate, requested_by: int) -> 
     if source is None or destination is None or not source.is_active or not destination.is_active:
         raise TransferNotFoundError("Source or destination warehouse does not exist or is inactive.")
     product_ids = [item.product_id for item in payload.items]
-    products = list(db.scalars(select(Product).where(Product.id.in_(product_ids), Product.is_active.is_(True))))
+    products = list(db.scalars(select(Product).where(
+        Product.id.in_(product_ids), Product.is_active.is_(True)
+    )))
     if len(products) != len(product_ids):
         raise TransferNotFoundError("One or more products do not exist or are inactive.")
 
@@ -34,17 +36,26 @@ def create_transfer(db: Session, payload: TransferCreate, requested_by: int) -> 
         transfer_number=payload.transfer_number.strip().upper(),
         source_warehouse_id=payload.source_warehouse_id,
         destination_warehouse_id=payload.destination_warehouse_id,
-        notes=payload.notes, requested_by=requested_by, status="requested",
+        notes=payload.notes,
+        requested_by=requested_by,
+        status="requested",
     )
     db.add(transfer)
-    db.flush()
-    for item in payload.items:
-        db.add(StockTransferItem(transfer_id=transfer.id, product_id=item.product_id, quantity=item.quantity))
     try:
+        db.flush()
+        for item in payload.items:
+            db.add(StockTransferItem(
+                transfer_id=transfer.id,
+                product_id=item.product_id,
+                quantity=item.quantity,
+            ))
         db.commit()
     except IntegrityError as exc:
         db.rollback()
         raise TransferConflictError("A transfer with this number already exists.") from exc
+    except Exception:
+        db.rollback()
+        raise
     db.refresh(transfer)
     return transfer
 
