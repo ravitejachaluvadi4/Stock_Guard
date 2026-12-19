@@ -35,6 +35,7 @@ class ReceivePurchaseOrderRequest(BaseModel):
 
 class PurchaseOrderItemResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True)
     id: int
     product_id: int
     ordered_quantity: Decimal
@@ -42,6 +43,7 @@ class PurchaseOrderItemResponse(BaseModel):
     unit_cost: Decimal
 
 class PurchaseOrderResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     model_config = ConfigDict(from_attributes=True)
     id: int
     order_number: str
