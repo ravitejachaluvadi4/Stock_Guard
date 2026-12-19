@@ -5,6 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 from app.core.config import settings
 from app.db.base import Base
+from app.modules.users import models as user_models  # noqa: F401
 
 # Import model modules here as they are implemented so Alembic can discover
 # their tables through Base.metadata.
