@@ -30,6 +30,23 @@ uvicorn app.main:app --reload
 - Health endpoint: http://127.0.0.1:8000/health
 - Interactive API docs: http://127.0.0.1:8000/docs
 
+### Create the first administrator
+
+After applying database migrations, run:
+
+```powershell
+python -m scripts.create_admin
+```
+
+The command prompts for the administrator's name, email, and password. It stores only a password hash.
+
+### Authentication endpoints
+
+- `POST /api/v1/auth/login` — exchange email and password for an access token.
+- `GET /api/v1/auth/me` — return the authenticated user's profile.
+
+Send the token on protected requests using the `Authorization: Bearer <token>` header.
+
 ### Run tests
 
 ```powershell
