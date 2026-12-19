@@ -60,7 +60,7 @@ Project structure:
 
 ## Local setup
 
-See the backend and frontend README files for setup instructions. Do not commit environment files or production credentials.
+See the backend and frontend README files for setup instructions. The suggested presentation flow is documented in docs/demo.md. Do not commit environment files or production credentials.
 
 ## Project status
 

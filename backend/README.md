@@ -25,6 +25,6 @@ Create a PostgreSQL database named stockguard. Set DATABASE_URL and a strong JWT
 
 ## Implemented areas
 
-Authentication and roles; product and category catalogue; warehouses; stock balances, adjustments, issues, reservations, releases and movement history; suppliers; purchase orders with partial/full receiving; stock transfers with approval, dispatch and receiving; and read-only operational analytics.
+Authentication and roles; product and category catalogue; warehouses; stock balances, adjustments, issues, reservations, releases and movement history; suppliers; purchase orders with partial/full receiving; stock transfers with approval, dispatch and receiving; and read-only operational analytics. An idempotent demo-data script is available for local presentations.
 
 Stock-changing workflows use database transactions and row-level locking. Every successful stock mutation writes a corresponding movement record in the same transaction. The analytics overview derives low-stock balances from available quantity compared with each product's configured minimum stock.
