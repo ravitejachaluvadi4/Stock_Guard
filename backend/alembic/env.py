@@ -7,6 +7,7 @@ from app.core.config import settings
 from app.db.base import Base
 from app.modules.users import models as user_models  # noqa: F401
 from app.modules.products import models as product_models  # noqa: F401
+from app.modules.warehouses import models as warehouse_models  # noqa: F401
 
 # Import model modules here as they are implemented so Alembic can discover
 # their tables through Base.metadata.
