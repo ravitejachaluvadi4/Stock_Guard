@@ -62,7 +62,7 @@ class StockMovement(Base):
     inventory_id: Mapped[int] = mapped_column(
         ForeignKey("inventory.id", ondelete="RESTRICT"), nullable=False, index=True
     )
-    movement_type: Mapped[MovementType] = mapped_column(
+    movement_type: Mapped[str] = mapped_column(
         String(24), nullable=False
     )
     quantity: Mapped[Decimal] = mapped_column(Numeric(14, 3), nullable=False)
