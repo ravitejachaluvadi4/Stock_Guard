@@ -1,11 +1,10 @@
-# Inventory module
+# Inventory operations
 
-Inventory is tracked for each product/warehouse pair.
+The inventory API supports controlled adjustments, issues, reservations, reservation releases, and movement history.
 
-- `on_hand`: physical quantity recorded at the warehouse.
-- `reserved`: quantity committed to an operation but not yet issued.
-- `available`: `on_hand - reserved`; calculated for API responses, not stored as a second mutable value.
-
-Stock adjustments create a stock movement in the same database transaction as the balance update. A row-level lock serializes concurrent adjustments to the same product/warehouse balance. Database check constraints provide a second line of defence against negative or invalid balances.
-
-The current adjustment endpoint is an administrative correction workflow. Receipts, issues, reservations, releases, purchase-order receiving, and transfers will be implemented as explicit business operations rather than allowing callers to edit balances directly.
+- Adjustments can add or remove physical stock, but cannot reduce on-hand below reserved.
+- Issues reduce on-hand only when sufficient unreserved stock is available.
+- Reservations increase reserved quantity only when available stock is sufficient.
+- Releases cannot exceed the currently reserved quantity.
+- Each successful operation writes its movement ledger record in the same transaction as the balance update.
+- Mutations lock the product/warehouse inventory row to serialize concurrent operations.

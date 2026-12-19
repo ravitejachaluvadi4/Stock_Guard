@@ -18,6 +18,13 @@ class InventoryAdjustmentCreate(BaseModel):
     note: str = Field(min_length=3, max_length=255)
 
 
+class InventoryQuantityAction(BaseModel):
+    product_id: int = Field(gt=0)
+    warehouse_id: int = Field(gt=0)
+    quantity: Decimal = Field(gt=0, allow_inf_nan=False, max_digits=14, decimal_places=3)
+    note: str = Field(min_length=3, max_length=255)
+
+
 class InventoryResponse(BaseModel):
     id: int
     product_id: int
