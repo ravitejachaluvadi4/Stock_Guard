@@ -36,6 +36,22 @@ uvicorn app.main:app --reload
 pytest -q
 ```
 
+### Database migrations
+
+From the `backend` directory, after PostgreSQL is running and `.env` contains a valid `DATABASE_URL`:
+
+```powershell
+alembic upgrade head
+```
+
+When ORM models are added, generate a migration with:
+
+```powershell
+alembic revision --autogenerate -m "describe the schema change"
+```
+
+Review every generated migration before applying it. Autogeneration is a starting point, not a substitute for checking constraints, indexes, and data migration behavior.
+
 ## Notes
 
 - Keep real credentials in the untracked `.env` file.
