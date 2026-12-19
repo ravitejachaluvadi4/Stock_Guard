@@ -15,7 +15,7 @@ from app.modules.inventory import models as inventory_models  # noqa: F401
 target_metadata = Base.metadata
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.database_url)
+config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
