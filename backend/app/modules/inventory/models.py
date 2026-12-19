@@ -3,6 +3,7 @@ from decimal import Decimal
 from enum import Enum
 
 from sqlalchemy import (
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Numeric,
@@ -30,6 +31,9 @@ class Inventory(Base):
     __tablename__ = "inventory"
     __table_args__ = (
         UniqueConstraint("product_id", "warehouse_id", name="uq_inventory_product_warehouse"),
+        CheckConstraint("on_hand >= 0", name="ck_inventory_on_hand_nonnegative"),
+        CheckConstraint("reserved >= 0", name="ck_inventory_reserved_nonnegative"),
+        CheckConstraint("reserved <= on_hand", name="ck_inventory_reserved_not_above_on_hand"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
