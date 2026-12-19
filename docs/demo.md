@@ -11,7 +11,7 @@
 
 5. Start the API and frontend, then sign in using the administrator account you created.
 
-The sample data creates one Bengaluru warehouse, an electronics category, a demo supplier and three products. The wireless mouse is deliberately below its minimum stock threshold so the low-stock dashboard has a visible example. Opening stock is recorded in the stock movement ledger.
+The sample data creates two Bengaluru warehouses, an electronics category, a demo supplier and three products. Opening stock is placed in Bengaluru Central; Bengaluru North is ready as the destination for a transfer walkthrough. The wireless mouse is deliberately below its minimum stock threshold so the low-stock dashboard has a visible example. Opening stock is recorded in the stock movement ledger.
 
 ## Suggested walkthrough
 

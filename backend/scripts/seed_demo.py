@@ -31,6 +31,18 @@ def main() -> None:
             db.add(warehouse)
             db.flush()
 
+        destination_warehouse = db.scalar(
+            select(Warehouse).where(Warehouse.code == "BLR-NORTH")
+        )
+        if destination_warehouse is None:
+            destination_warehouse = Warehouse(
+                code="BLR-NORTH", name="Bengaluru North",
+                address_line="48 Logistics Park", city="Bengaluru",
+                state="Karnataka", postal_code="560045", is_active=True,
+            )
+            db.add(destination_warehouse)
+            db.flush()
+
         supplier = db.scalar(select(Supplier).where(Supplier.code == "SUP-DEMO"))
         if supplier is None:
             db.add(Supplier(
@@ -75,7 +87,10 @@ def main() -> None:
                 created_balances += 1
 
         db.commit()
-        print(f"Demo data is ready in {warehouse.code}. New opening balances: {created_balances}.")
+        print(
+            f"Demo data is ready in {warehouse.code} and {destination_warehouse.code}. "
+            f"New opening balances: {created_balances}."
+        )
         print("Sign in with your business administrator account and open the Overview and Inventory pages.")
 
 
