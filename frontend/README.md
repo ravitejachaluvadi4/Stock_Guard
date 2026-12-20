@@ -1,6 +1,10 @@
 # StockGuard frontend
 
-Requires Node.js 20 or newer.
+React + Vite interface for the StockGuard inventory operations API.
+
+## Run locally
+
+Requires Node.js 20+ and the backend running at http://127.0.0.1:8000.
 
 ```powershell
 cd frontend
@@ -9,6 +13,17 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-The app runs at http://localhost:5173 and calls the backend at http://127.0.0.1:8000/api/v1 by default. Run `npm run build` for a production bundle.
+Open http://localhost:5173. Set VITE_API_BASE_URL in .env when the API is hosted elsewhere.
 
-The current interface provides sign-in and live data views for dashboard, products, inventory, warehouses, suppliers, purchase orders and transfers. Write workflows are being connected incrementally; the API remains the source of truth.
+## Screens and workflows
+
+- Sign-in, token persistence and current-session validation
+- Operational overview and low-stock attention
+- Product catalogue, warehouse and supplier management
+- Inventory balances, adjustments, issues, reservations, releases and movement history
+- Multi-line purchase orders, submit, receive remaining quantities and cancel
+- Multi-line warehouse transfers, approve, dispatch, receive and cancel
+- Business-admin team creation and role assignment
+- Responsive navigation, search, refresh, forms, error/loading/empty states
+
+The interface uses the existing API as its source of truth. Operations not exposed by the current backend (supplier reactivation, user editing/deactivation and per-warehouse user permissions) are intentionally not simulated in the UI.
